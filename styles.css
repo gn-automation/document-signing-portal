@@ -279,3 +279,39 @@ footer {
     }
 
 }
+
+
+/* OTP Verification */
+
+.otp-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f7f9fb;
+    border-radius: 8px;
+}
+
+.otp-section h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+#otpInput {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 20px;
+    text-align: center;
+    letter-spacing: 6px;
+}
+
+#otpMessage {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.otp-section.hidden {
+    display: none;
+}
