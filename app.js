@@ -15,6 +15,75 @@ document.addEventListener("DOMContentLoaded", async function () {
     const signerEmail =
         document.getElementById("signerEmail");
 
+    const otpSection = 
+        document.getElementById("otpSection");
+    
+    const otpInput = 
+        document.getElementById("otpInput");
+    
+    const verifyOtpButton = 
+        document.getElementById("verifyOtpButton");
+    
+    const otpMessage = 
+        document.getElementById("otpMessage");
+
+    verifyOtpButton.addEventListener("click", async function () {
+
+    const otp = otpInput.value.trim();
+
+    if (!/^[0-9]{6}$/.test(otp)) {
+        otpMessage.textContent = "Please enter a valid 6-digit code.";
+        return;
+    }
+
+    verifyOtpButton.disabled = true;
+    verifyOtpButton.textContent = "Verifying...";
+    otpMessage.textContent = "";
+
+    try {
+
+        const response = await fetch(VERIFY_OTP_API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                token: token,
+                otp: otp
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.verified) {
+            throw new Error(
+                data.message || "Verification failed."
+            );
+        }
+
+        otpMessage.textContent =
+            "Identity verified successfully.";
+
+        otpSection.classList.add("hidden");
+
+        verifyButton.textContent = "Identity Verified";
+        verifyButton.disabled = true;
+
+        // Next stage: document preview and signing.
+        // Server-side signing authorization is still required.
+
+    } catch (error) {
+
+        otpMessage.textContent = error.message;
+
+        verifyOtpButton.disabled = false;
+        verifyOtpButton.textContent = "Verify Code";
+
+    } finally {
+        otpInput.value = "";
+    }
+
+});
 
     // --------------------------------------------------
     // Power Automate lookup endpoint
@@ -207,6 +276,9 @@ verifyButton.addEventListener("click", async function () {
         }
 
         verifyButton.textContent = "Verification Code Sent";
+
+        otpSection.classList.remove("hidden");
+        otpInput.focus();
 
         alert(
             "A verification code has been sent to your registered email address."
