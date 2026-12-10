@@ -27,6 +27,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     // No token supplied
     // --------------------------------------------------
 
+    // --------------------------------------------------
+    // Power Send OTP endpoint
+    // --------------------------------------------------
+    
+    const SEND_OTP_API = "https://default2aff9a6f941d427ebc3e6b8404db8d.2d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/05/workflows/1ee6d6006a2946b2ace4f4a44661ab77/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=xxxxxxxxxxxxxxxxxxxxxxxxxxx";
+    
     if (!token) {
 
         showError(
@@ -177,18 +183,46 @@ document.addEventListener("DOMContentLoaded", async function () {
     // Verification button
     // --------------------------------------------------
 
-    verifyButton.addEventListener(
-        "click",
-        function () {
+verifyButton.addEventListener("click", async function () {
 
-            alert(
-                "Signing request validated successfully.\n\n" +
-                "OTP verification will be added next."
-            );
+    verifyButton.disabled = true;
+    verifyButton.textContent = "Sending verification code...";
 
+    try {
+
+        const response = await fetch(SEND_OTP_API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                token: token
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("OTP request failed");
         }
-    );
 
+        verifyButton.textContent = "Verification Code Sent";
+
+        alert(
+            "A verification code has been sent to your registered email address."
+        );
+
+    } catch (error) {
+
+        console.error("OTP error:", error);
+
+        alert(
+            "Unable to send verification code. Please try again."
+        );
+
+        verifyButton.disabled = false;
+        verifyButton.textContent = "Send Verification Code";
+    }
+
+});
 
     // --------------------------------------------------
     // Error helper
