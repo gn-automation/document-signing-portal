@@ -32,6 +32,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     // --------------------------------------------------
     
     const SEND_OTP_API = "https://default2aff9a6f941d427ebc3e6b8404db8d.2d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/05/workflows/1ee6d6006a2946b2ace4f4a44661ab77/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=nSZcHEzpvRN5BwkGYNcO8NeV3xh0iIRYHoqOiqKLVZM";
+
+    const VERIFY_OTP_API = "https://default2aff9a6f941d427ebc3e6b8404db8d.2d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/18/workflows/c71d22ca32e84a59b45482a3f09e772c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=N9wkn87Og81fxURbS5SOR2b1jAisyBBbP7D7RYLB1AY";
     
     if (!token) {
 
