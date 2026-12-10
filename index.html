@@ -1,149 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Document Signing</title>
-
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Signing</title><link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-    <header class="topbar">
-        <div class="brand">
-            <div class="brand-mark">DS</div>
-
-            <div>
-                <div class="brand-title">Document Signing</div>
-                <div class="brand-subtitle">Secure Electronic Signature</div>
-            </div>
-        </div>
-    </header>
-
-
-    <main>
-
-        <div class="signing-container">
-
-            <div class="status-icon">
-                ✓
-            </div>
-
-            <h1>Document Signing</h1>
-
-            <p class="intro">
-                A document has been sent to you for electronic signature.
-            </p>
-
-
-            <div class="document-card">
-
-                <div class="document-icon">
-                    PDF
-                </div>
-
-                <div class="document-details">
-
-                    <span class="label">
-                        DOCUMENT
-                    </span>
-
-                    <div id="documentName" class="document-name">
-                        Loading document...
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="verification-section">
-
-                <h2>Verify your identity</h2>
-
-                <p>
-                    Before you can review and sign this document,
-                    we need to verify your email address.
-                </p>
-
-
-                <div class="recipient">
-
-                    <span class="label">
-                        SIGNING REQUEST SENT TO
-                    </span>
-
-                    <div id="signerEmail">
-                        Email address will be verified securely
-                    </div>
-
-                </div>
-
-
-                <button id="verifyButton" type="button">
-                    Send Verification Code
-                </button>
-                <div id="otpSection" class="otp-section hidden">
-                
-                    <h3>Enter Verification Code</h3>
-                
-                    <p>
-                        Enter the 6-digit verification code
-                        sent to your registered email address.
-                    </p>
-                
-                    <input
-                        type="text"
-                        id="otpInput"
-                        maxlength="6"
-                        inputmode="numeric"
-                        autocomplete="one-time-code"
-                        pattern="[0-9]{6}"
-                        placeholder="Enter 6-digit OTP"
-                    >
-                
-                    <button id="verifyOtpButton" type="button">
-                        Verify Code
-                    </button>
-                
-                    <div id="otpMessage" role="status" aria-live="polite"></div>
-                
-                </div>
-            </div>
-
-
-            <div id="errorBox" class="error-box hidden">
-                This signing link is invalid.
-            </div>
-
-
-            <div class="security-info">
-                🔒 Your connection to this signing service is secured using HTTPS.
-            </div>
-
-        </div>
-
-    </main>
-
-
-    <footer>
-
-        <p>
-            Document Signing Service
-        </p>
-
-        <p class="footer-small">
-            Do not forward this signing link to another person.
-        </p>
-
-    </footer>
-
-
-    <script src="app.js"></script>
-
-</body>
-
-</html>
+<header class="topbar"><div class="brand"><div class="brand-mark">DS</div><div><div class="brand-title">Document Signing</div><div class="brand-subtitle">Secure Electronic Signature</div></div></div></header>
+<main><div class="signing-container">
+<div class="status-icon">✓</div><h1>Document Signing</h1>
+<p class="intro">A document has been sent to you for electronic signature.</p>
+<div class="document-card"><div class="document-icon">PDF</div><div class="document-details"><span class="label">DOCUMENT</span><div id="documentName" class="document-name">Loading document...</div></div></div>
+<section id="verificationSection" class="verification-section"><h2>Verify your identity</h2><p>Before you can review and sign this document, we need to verify your email address.</p><div class="recipient"><span class="label">SIGNING REQUEST SENT TO</span><div id="signerEmail">Email address will be verified securely</div></div>
+<button id="verifyButton" type="button">Send Verification Code</button>
+<div id="otpSection" class="otp-section hidden"><h3>Enter Verification Code</h3><p>Enter the 6-digit verification code sent to your registered email address.</p><label for="otpInput" class="sr-only">Six-digit verification code</label><input type="text" id="otpInput" maxlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" placeholder="Enter 6-digit OTP"><button id="verifyOtpButton" type="button">Verify Code</button><div id="otpMessage" role="status" aria-live="polite"></div></div>
+</section>
+<section id="previewSection" class="preview-section hidden" aria-labelledby="previewHeading"><h2 id="previewHeading">Review your document</h2><p id="previewMessage" role="status" aria-live="polite">Loading PDF...</p><iframe id="pdfViewer" class="pdf-viewer hidden" title="Signing document PDF preview"></iframe><a id="openPdfLink" class="pdf-link hidden" href="#" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a><button id="proceedButton" type="button" class="hidden" disabled>Proceed to Sign</button><p id="signingNotice" class="muted hidden" role="status">Document signing will be enabled in the next stage.</p></section>
+<div id="errorBox" class="error-box hidden" role="alert">This signing link is invalid.</div>
+<div class="security-info">🔒 Your connection to this signing service uses HTTPS.</div>
+</div></main><footer><p>Document Signing Service</p><p class="footer-small">Do not forward this signing link to another person.</p></footer><script src="app.js"></script>
+</body></html>
