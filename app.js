@@ -89,11 +89,28 @@ document.addEventListener("DOMContentLoaded", async function () {
             });
             const data = await response.json();
             if (!response.ok || !data.verified) throw new Error(data.message || "Verification failed.");
-            if (typeof data.sessionToken !== "string" || !data.sessionToken || !data.sessionExpiry || !Number.isFinite(Date.parse(data.sessionExpiry))) {
-                throw new Error("OTP verified, but the flow did not return a valid session token and expiry. Check Response_Verified.");
+            
+            const returnedToken = Array.isArray(data.sessionToken)
+                ? data.sessionToken[0]
+                : data.sessionToken;
+            
+            const returnedExpiry = Array.isArray(data.sessionExpiry)
+                ? data.sessionExpiry[0]
+                : data.sessionExpiry;
+            
+            if (
+                typeof returnedToken !== "string" ||
+                !returnedToken ||
+                typeof returnedExpiry !== "string" ||
+                !Number.isFinite(Date.parse(returnedExpiry))
+            ) {
+                throw new Error(
+                    "OTP verified, but the session information is invalid."
+                );
             }
-            sessionToken = data.sessionToken;
-            sessionExpiry = data.sessionExpiry;
+            
+            sessionToken = returnedToken;
+            sessionExpiry = returnedExpiry;
             otpMessage.textContent = "Identity verified successfully.";
             otpSection.classList.add("hidden");
             verifyButton.textContent = "Identity Verified";
